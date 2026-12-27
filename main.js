@@ -61,12 +61,8 @@ function remember(key,value){try{localStorage.setItem(key,value)}catch{}}
 const themeSelect=$('select',theme);
 function updateTheme(){
   const choice=root.dataset.theme;
-  const [icon,colour]={light:['sun','#f6f3e9'],dark:['moon','#151c2a'],blueprint:['draft','#0b326b']}[choice];
+  const [icon,colour]=choice==='light'?['sun','#f6f3e9']:['moon','#151c2a'];
   themeSelect.value=choice;
-  $$('.slice img').forEach(img=>{
-    const src=img.getAttribute('src').split('#')[0]+(choice==='blueprint'?'#blueprint':'');
-    if(img.getAttribute('src')!==src)img.src=src;
-  });
   $('use',theme).setAttribute('href','#'+icon);
   $('meta[name="theme-color"]').content=colour;
 }

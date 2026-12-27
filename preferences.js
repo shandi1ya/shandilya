@@ -1,8 +1,8 @@
 (() => {
   try {
     const saved=localStorage.getItem('portfolio-theme');
-    const previous=localStorage.getItem('aks-light')==='false'?'dark':'light';
-    document.documentElement.dataset.theme=['light','dark','blueprint'].includes(saved)?saved:previous;
+    const paper=saved==='light'||(saved===null&&localStorage.getItem('aks-light')==='true');
+    document.documentElement.dataset.theme=paper?'light':'dark';
     if(localStorage.getItem('aks-motion')==='off')document.documentElement.classList.add('paused');
   } catch {}
 })();

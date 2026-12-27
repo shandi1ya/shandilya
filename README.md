@@ -18,7 +18,7 @@ From the repository root run `python3 -m http.server 8000 --bind 127.0.0.1`, the
 
 The public copy and case studies live in `index.html`. The résumé opens in a new tab, with a separate download in Contact. Replace `Amritanshu-Shandilya-Resume.pdf` to update it. Anyone with the link can read this file, including its contact information. Check any replacement before committing it.
 
-Choose Paper (default), Midnight or Blueprint in the header. Theme and animation preferences are stored locally in the browser. Reduced motion is respected by default. The site has no backend, accounts, tracking scripts or database.
+Choose Midnight (default) or Paper in the header. Theme and animation preferences are stored locally in the browser. Reduced motion is respected by default. The site has no backend, accounts, tracking scripts or database.
 
 ## Release checks
 

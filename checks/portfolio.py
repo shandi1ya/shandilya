@@ -62,9 +62,12 @@ print('Verified name, font, chip annotations and separation slider')
 
 assert all(html.count('id="'+x+'"')==1 for x in ('profile','gates','speed','sleep-lab','lut-lab','spi-lab','skills','gate','pager'))
 assert html.count('class="dock"')==html.count('class="slot"')==3
-assert 'value="blueprint"' in html
+assert 'Open to internships' not in html
+assert all('data-theme="dark"' in (site/name).read_text() for name in ('index.html','404.html'))
+themes=re.search(r'<select aria-label="Colour theme">(.*?)</select>',html,re.S).group(1)
+assert re.findall(r'<option value="([^"]+)">([^<]+)</option>',themes)==[('dark','Midnight'),('light','Paper')]
 assert 'href="/#projects"' in (site/'404.html').read_text()
 import xml.etree.ElementTree as ET
 for layer in ('cover','logic','carrier'):
- assert ET.parse(site/'images'/(layer+'.svg')).getroot().get('id')=='blueprint'
-print("Verified drawing mode, lab controls, profiles, linked templates and 404 page")
+ assert ET.parse(site/'images'/(layer+'.svg')).getroot().tag=='{http://www.w3.org/2000/svg}svg'
+print("Verified Midnight and Paper themes, lab controls, profiles, linked templates and 404 page")

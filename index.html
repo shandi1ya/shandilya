@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,7 +10,7 @@
 <meta property="og:description" content="Explore my FPGA accelerator, try an SPI loopback, and see how I build and test digital hardware.">
 <meta property="og:url" content="https://shandilya-pied.vercel.app/">
 <meta property="og:image" content="https://shandilya-pied.vercel.app/images/chip.webp">
-<meta name="theme-color" content="#f6f3e9">
+<meta name="theme-color" content="#151c2a">
 <link rel="icon" href="images/aks.svg">
 <link rel="preload" as="font" href="fonts/shandilya.woff" type="font/woff" crossorigin>
 <script src="preferences.js"></script>
@@ -30,7 +30,6 @@
 <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 6v12m7-12v12" stroke-width="3.5"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z" fill="currentColor"/></symbol>
-<symbol id="draft" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18m6-18v18"/></symbol>
 </svg>
 <a href="#projects" class="skip">Skip to projects</a>
 <header><div class="topbar">
@@ -42,9 +41,8 @@
 <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M4 21a8 6 0 0 1 16 0"/></svg>About</a>
 <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Contact</a>
 </nav>
-<a class="available" href="#contact">Open to internships</a>
 <button class="summary-toggle" data-project="profile" aria-label="Recruiter quick view" title="Recruiter quick view"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16q3-5 6 0m3-7h5m-5 4h5"/></svg><span>Quick view</span></button>
-<label class="theme" title="Choose theme"><svg aria-hidden="true"><use href="#sun"/></svg><select aria-label="Colour theme"><option value="light">Paper</option><option value="dark">Midnight</option><option value="blueprint">Blueprint</option></select></label>
+<label class="theme" title="Choose theme"><svg aria-hidden="true"><use href="#moon"/></svg><select aria-label="Colour theme"><option value="dark">Midnight</option><option value="light">Paper</option></select></label>
 </div></header>
 <main>
 <div class="route" aria-hidden="true"><i></i></div>
@@ -69,7 +67,6 @@
 <path d="M32 30h23m-11.5-11.5v23M588 30h23m-11.5-11.5v23M588 534h23m-11.5-11.5v23" stroke="currentColor" stroke-width="1.5"/>
 <path d="m98 474 197-94 248 91-207 99z" fill="url(#hatch)" opacity=".45"/>
 </svg>
-<svg class="dimensions" viewBox="0 0 640 580" aria-hidden="true" fill="none" stroke="currentColor"><path d="M113 36V10m410 26V10M113 22H523m-416 6 12-12m398 12 12-12M49 141H16m33 300H16M27 141v300m-6-294 12-12m-12 312 12-12" stroke-width="1.3"/><g stroke="none" fill="currentColor"><text x="320" y="16" text-anchor="middle">W = 1.00</text><text x="320" y="573" text-anchor="middle">SHD-01 / EXPLODED VIEW · NTS</text></g></svg>
 <div class="layers">
 <button class="model" aria-label="Assemble chip" type="button">
 <span class="slice base"><img src="images/carrier.svg" alt="" width="640" height="580" fetchpriority="high"></span>
@@ -201,7 +198,7 @@
 <p>This was a student prototype for exploring sensor fusion. It hasn’t been clinically validated.</p>
 </template>
 <template id="profile">
-<div class="meta">Quick view / Open to internships</div>
+<div class="meta">Quick view</div>
 <h2 id="title">Amritanshu Kumar Shandilya</h2>
 <p>Digital design, FPGA development and verification</p>
 <dl><dt>Education</dt><dd>B.Tech ECE, LNMIIT Jaipur · Class of 2028</dd>
