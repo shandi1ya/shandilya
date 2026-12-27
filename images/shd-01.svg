@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="32" height="32">
+  <title>SHD-01 · Shandilya</title>
+  <g fill="#ff602e">
+    <path d="M4 0h2v16H4zM7 0h2v16H7zM10 0h2v16h-2z"/>
+    <path d="M0 4h16v2H0zM0 7h16v2H0zM0 10h16v2H0z"/>
+    <path d="M2 2h10l2 2v10H2z"/>
+  </g>
+  <path fill="#111722" d="M6 4h6v2H6v1h4l2 2v1l-2 2H4v-2h6V9H6L4 7V6z"/>
+</svg>
