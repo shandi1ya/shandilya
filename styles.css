@@ -158,10 +158,11 @@ header:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:1px;
 .eyebrow,.mono,#explode,.edit-wave{font-family:var(--mono)}
 .eyebrow{text-transform:uppercase;color:var(--accent);gap:13px;font-size:.91rem;letter-spacing:.13em;margin-bottom:25px}
 .eyebrow svg{width:37px;height:20px}
-h1{font-size:clamp(4.7rem,7.45vw,7.35rem);line-height:.965;letter-spacing:-.061em;margin-left:-.048em}
+h1{font-size:clamp(4.3rem,6.85vw,6.8rem);line-height:.965;letter-spacing:-.061em;margin-left:-.048em}
 h1 .line{display:block;overflow:hidden;padding:0 .08em .14em 0;margin-bottom:-.14em}
 .line>span{display:block;animation:titleIn .88s var(--ease) backwards}
 .line:nth-child(2)>span{animation-delay:.075s}
+.line:nth-child(3)>span{animation-delay:.15s}
 @keyframes titleIn{from{opacity:0;transform:translateY(80%)}}
 .bio p{font-size:clamp(1.06rem,1.35vw,1.24rem);letter-spacing:-.012em;line-height:1.65;max-width:26.2em;margin-top:27px;text-wrap:pretty}
 .actions{gap:14px;margin-top:34px;flex-wrap:wrap}
@@ -299,7 +300,7 @@ dialog[open]::backdrop{animation:fade .3s ease}
  .intro{min-height:510px;padding-block:42px}
  .actions .socials{display:none}
  .eyebrow{font-size:.8rem;margin-bottom:19px}
- h1{font-size:7.4vw}
+ h1{font-size:6.85vw}
  .bio p{margin-top:18px;font-size:1rem}
  .actions{margin-top:24px}
  .side{gap:15px}nav{margin-left:0;gap:16px}
