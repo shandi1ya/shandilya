@@ -50,6 +50,9 @@ window.addEventListener('resize',markSection);
 markSection();
 
 const root=document.documentElement;
+if(document.fonts) document.fonts.load('700 64px Shandilya','AMRITANSHU').then(faces=>{
+  if(faces.length) root.classList.add('lettered');
+}).catch(()=>{});
 const bench=$('.bench'), assembly=$('.assembly'), model=$('.model');
 const pins=$$('.pin'), info=$('#explanation'), explode=$('#explode');
 const motion=$('#motion'), theme=$('.theme');
@@ -58,7 +61,7 @@ function updateTheme(){
   const light=root.dataset.theme==='light';
   $('use',theme).setAttribute('href',light?'#moon':'#sun');
   theme.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
-  $('meta[name="theme-color"]').content=light?'#fafbfc':'#0a0b0d';
+  $('meta[name="theme-color"]').content=light?'#f6f3e9':'#151c2a';
 }
 updateTheme();
 theme.onclick=()=>{
@@ -86,31 +89,6 @@ motion.onclick=()=>{
   remember('aks-motion',paused?'off':'on');
 };
 
-// Copper traces behind the package, projected along the four pin banks.
-const traces=[];
-for(let side=0;side<4;side++){
-  const theta=side*Math.PI/2, cos=Math.cos(theta),sin=Math.sin(theta);
-  const right=side<2?1:-1,down=(side===0||side===3)?1:-1;
-  function xy(r,t){
-    const x=r*cos-t*sin,y=r*sin+t*cos;
-    return [300+65.3*x+49.9*y,388+24.4*x-31.9*y];
-  }
-  for(let j=0;j<25;j++){
-    if(j===5||j===15||j===19)continue;
-    const t=(j-12)*.133;
-    const [x,y]=xy(1.58,t);
-    const [a,b]=xy(2.6+(j%5)*.18+Math.sin(j*.8)*.21,t);
-    const c=a+right*(12+(j*13)%76);
-    const leg=(j%3?1:0)*(22+(j*17)%86);
-    const x2=c+leg*right,y2=b+leg*down*.64;
-    const end=x2+right*(j%2?0:59);
-    const path='M'+x+','+y+' L'+a+','+b+' H'+c+' L'+x2+','+y2+' H'+end;
-    const lit=[4,11,20].includes(j);
-    traces.push('<path d="'+path+'" stroke="'+(lit?'var(--orange)':'currentColor')+'" opacity="'+(lit?.52:.47)+'" stroke-width="'+(lit?1.25:1)+'"/><circle cx="'+end+'" cy="'+y2+'" r="'+(lit?2.6:2.1)+'" stroke="currentColor" fill="'+(lit?'var(--orange)':'var(--paper)')+'"/>');
-    if(lit)traces.push('<path d="'+path+'" class="pulse" stroke="var(--orange)" pathLength="100" stroke-width="1.8" style="animation-delay:-'+((side+j)*.71%4)+'s"/>');
-  }
-}
-$('#wires').innerHTML=traces.join('');
 function resetPosition(){
   bench.style.removeProperty('--dx');bench.style.removeProperty('--dy');
 }
@@ -143,19 +121,30 @@ pins.forEach((pin,index)=>pin.onclick=()=>{
   $('b',info).textContent=descriptions[index][0];
   $('p',info).textContent=descriptions[index][1];
   info.style.setProperty('--top',['31%','22%','40%'][index]);
-  info.style.setProperty('--left',index===1?'39%':'9%');
+  info.style.setProperty('--left',index===1?'18%':'6%');
   info.hidden=false;
 });
 $('button',info).onclick=()=>hideInfo(true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&inspected)hideInfo(true)});
 document.addEventListener('click',e=>{if(!assembly.contains(e.target))hideInfo()});
-model.onclick=explode.onclick=()=>{
+const separation=$('#separation');
+function separate(percent,instant=false){
   if(inspected)hideInfo();
   bench.classList.remove('start');
-  const closed=bench.classList.toggle('closed');
-  explode.setAttribute('aria-checked',String(!closed));
-  model.setAttribute('aria-label',closed?'Explode chip':'Assemble chip');
-};
+  bench.classList.toggle('scrubbing',instant);
+  bench.classList.toggle('closed',percent===0);
+  bench.classList.toggle('partial',percent<85);
+  bench.style.setProperty('--spread',percent/100);
+  const next=percent>0?'Assemble chip':'Separate layers';
+  explode.setAttribute('aria-checked',String(percent>0));
+  explode.title=next;
+  $('span',explode).textContent=next;
+  model.setAttribute('aria-label',next);
+  separation.value=percent;
+  separation.setAttribute('aria-valuetext',percent===0?'Assembled':percent===100?'Fully exploded':percent+'% separated');
+}
+separation.oninput=()=>separate(Number(separation.value),true);
+model.onclick=explode.onclick=()=>separate(Number(separation.value)>0?0:100);
 if(!still() && scrollY<100 && !location.hash){
   bench.classList.add('start');
   requestAnimationFrame(()=>requestAnimationFrame(()=>bench.classList.remove('start')));
@@ -166,6 +155,8 @@ const hex=b=>'0x'+parseInt(b.join(''),2).toString(16).toUpperCase().padStart(2,'
 function showByte(bits){
   const graph=$('.signals svg');
   $('#byte').textContent=hex(bits);
+  // Echo the eight data levels from the SPI demo in the display lettering.
+  $('.signature path').setAttribute('d','M0 60H12'+bits.map(b=>'V'+(b?10:60)+'h23').join('')+'V60H208');
   graph.parentElement.setAttribute('aria-label','Simulated clock, transmit and receive traces for byte '+hex(bits));
   graph.innerHTML=[17,42,67].map((y,row)=>{
     let d='M0 '+y;

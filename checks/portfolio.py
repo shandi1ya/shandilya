@@ -50,3 +50,12 @@ assert all('id="'+name+'"' in html for name in re.findall('data-project="([^"]+)
 assert not re.search(r'<h[12]>[^\n]*<span>\.</span>',html)
 assert len(set(re.findall('id="([^"]+)"',html.split('<template')[0])))==len(re.findall('id="([^"]+)"',html.split('<template')[0]))
 print('Verified project destinations, layer controls, motion settings and headings')
+
+# Cover lettering, layer labels and assembly controls.
+heading=re.search(r'<h1>(.*?)</h1>',html,re.S).group(1)
+assert re.sub('<[^>]+>', '', heading).strip() == 'Amritanshu Kumar Shandilya'
+assert (site/'fonts/shandilya.woff').read_bytes()[:4] == b'wOFF'
+assert re.findall(r'class="pin [^"]+"[^>]+><span></span>([^<]*)</button>',html)==['Lid','Die','Substrate']
+assert 'id="separation" type="range"' in html
+assert 'class="signature"' in html
+print('Verified name, font, chip annotations and separation slider')

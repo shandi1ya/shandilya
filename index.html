@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,9 +10,9 @@
 <meta property="og:description" content="Explore my FPGA accelerator, try an SPI loopback, and see how I build and test digital hardware.">
 <meta property="og:url" content="https://shandilya-pied.vercel.app/">
 <meta property="og:image" content="https://shandilya-pied.vercel.app/images/chip.webp">
-<meta name="theme-color" content="#0b0c0e">
+<meta name="theme-color" content="#f6f3e9">
 <link rel="icon" href="images/aks.svg">
-<link rel="preload" as="font" href="fonts/SpaceGrotesk_700Bold.woff" type="font/woff" crossorigin>
+<link rel="preload" as="font" href="fonts/shandilya.woff" type="font/woff" crossorigin>
 <script src="preferences.js"></script>
 <link rel="stylesheet" href="styles.css">
 <script defer src="main.js"></script>
@@ -42,35 +42,50 @@
 <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Contact</a>
 </nav>
 <a class="available" href="#contact">Open to internships</a>
-<button class="theme" aria-label="Switch to light mode" title="Switch colour theme"><svg aria-hidden="true"><use href="#sun"/></svg></button>
+<button class="theme" aria-label="Switch to dark mode" title="Switch colour theme"><svg aria-hidden="true"><use href="#moon"/></svg></button>
 </div></header>
 <main>
 <section class="hero" id="home">
 <div class="wrap intro">
 <div class="bio">
-<div class="eyebrow"><svg><use href="#wave"/></svg>VLSI &amp; Digital Design</div>
-<h1><span class="line"><span>Amritanshu</span></span> <span class="line"><span>Kumar</span></span> <span class="line"><span>Shandilya</span></span></h1>
-<p>I build FPGA accelerators and <span class="nowrap">RISC-V</span> peripherals. I’m studying electronics and communication engineering at LNMIIT Jaipur.</p>
-<div class="actions"><a class="btn primary" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 2h8.5v8.5H2zm11.5 0H22v8.5h-8.5zM2 13.5h8.5V22H2zm11.5 0H22V22h-8.5z"/></svg>View projects</a><a class="btn" href="Amritanshu-Shandilya-Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="View resume (PDF, opens in a new tab)"><svg aria-hidden="true"><use href="#doc"/></svg>View resume</a><div class="socials"><a href="https://github.com/shandi1ya" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg><use href="#github"/></svg></a><a href="https://www.linkedin.com/in/shandi1ya/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg><use href="#linkedin"/></svg></a></div></div>
+<div class="eyebrow">VLSI &amp; digital design</div>
+<h1><span class="line"><span>Amritanshu</span></span> <span class="line"><span>Kumar<svg aria-hidden="true" class="signature" viewBox="0 0 208 70" preserveAspectRatio="none"><path fill="none" stroke="currentColor" stroke-width="9"/></svg></span></span> <span class="line"><span>Shandilya</span></span></h1>
+<p>I’m an ECE student at LNMIIT Jaipur. I build FPGA accelerators and design <span class="nowrap">RISC-V</span> peripherals in Verilog.</p>
+<div class="actions"><a class="btn primary" href="#projects">View projects<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></a><a class="btn" href="Amritanshu-Shandilya-Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="View resume (PDF, opens in a new tab)">View resume<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><div class="socials"><a href="https://github.com/shandi1ya" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg><use href="#github"/></svg></a><a href="https://www.linkedin.com/in/shandi1ya/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg><use href="#linkedin"/></svg></a></div></div>
 </div>
-<div class="bench" role="group" aria-label="Interactive processor package illustration">
+<div class="bench" role="group" aria-label="Interactive illustration of a conceptual processor package">
 <div class="assembly">
-<svg id="wires" aria-hidden="true" viewBox="-180 0 960 600" fill="none"></svg>
+<svg class="plate" viewBox="0 0 640 580" aria-hidden="true" fill="none">
+<defs>
+  <pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".76" fill="#181921"/></pattern>
+  <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M1 0V5" stroke="currentColor" stroke-width="1.2"/></pattern>
+</defs>
+<circle cx="318" cy="278" r="239" fill="var(--orange)"/>
+<circle cx="318" cy="278" r="239" fill="url(#screen)" opacity=".43"/>
+<path d="M320 8v550M31 278h573M115 116v292M526 93v303M338 201v306" stroke="currentColor" opacity=".64" stroke-dasharray="5 6"/>
+<path d="M32 30h23m-11.5-11.5v23M588 30h23m-11.5-11.5v23M32 534h23m-11.5-11.5v23M588 534h23m-11.5-11.5v23" stroke="currentColor" stroke-width="1.5"/>
+<path d="m98 474 197-94 248 91-207 99z" fill="url(#hatch)" opacity=".45"/>
+</svg>
 <div class="layers">
 <button class="model" aria-label="Assemble chip" type="button">
-<span class="slice base"><img src="images/substrate.webp" alt="" width="1250" height="840" fetchpriority="high"></span>
-<span class="slice silicon"><img src="images/die.webp" alt="" width="1250" height="840" fetchpriority="high"></span>
-<span class="slice lid"><img src="images/lid.webp" alt="" width="1250" height="840" fetchpriority="high"></span>
+<span class="slice base"><img src="images/carrier.svg" alt="" width="640" height="580" fetchpriority="high"></span>
+<span class="slice silicon"><img src="images/logic.svg" alt="" width="640" height="580" fetchpriority="high"></span>
+<span class="slice lid"><img src="images/cover.svg" alt="" width="640" height="580" fetchpriority="high"></span>
 </button>
 </div>
 <div class="annotations">
-<button class="pin cover" aria-label="Inspect package lid" title="Package lid" aria-expanded="false" aria-controls="explanation"><span></span></button>
-<button class="pin die" aria-label="Inspect silicon die" title="Silicon die" aria-expanded="false" aria-controls="explanation"><span></span></button>
-<button class="pin pcb" aria-label="Inspect substrate" title="Substrate" aria-expanded="false" aria-controls="explanation"><span></span></button>
+<svg viewBox="0 0 640 580" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+<path d="M443 122h79l39 -39h55M198 269H94l-42-42H18M490 414h72l40 40h14"/>
+<g fill="currentColor"><circle cx="443" cy="122" r="4"/><circle cx="198" cy="269" r="4"/><circle cx="490" cy="414" r="4"/></g></svg>
+<button class="pin cover" aria-label="Inspect package lid" title="Package lid" aria-expanded="false" aria-controls="explanation"><span></span>Lid</button>
+<button class="pin die" aria-label="Inspect silicon die" title="Silicon die" aria-expanded="false" aria-controls="explanation"><span></span>Die</button>
+<button class="pin pcb" aria-label="Inspect substrate" title="Substrate" aria-expanded="false" aria-controls="explanation"><span></span>Substrate</button>
 </div>
 <div id="explanation" hidden role="status"><b></b><p></p><button type="button" aria-label="Close layer details">×</button></div>
 </div>
-<button id="explode" type="button" role="switch" aria-checked="true"><svg aria-hidden="true"><use href="#layers"/></svg>Exploded view<span></span></button>
+<div class="part-controls"><button id="explode" type="button" role="switch" aria-checked="true" aria-label="Exploded view" title="Assemble chip"><svg aria-hidden="true"><use href="#layers"/></svg><span>Assemble chip</span></button>
+<input id="separation" type="range" min="0" max="100" value="100" aria-label="Chip layer separation" aria-valuetext="Fully exploded" title="Drag to separate the chip layers">
+</div>
 </div>
 </div>
 <div class="analyzer"><div class="wrap rail">
@@ -134,7 +149,7 @@
 <div class="meta">VSD internship · Jul 2026</div>
 <h2 id="title">RISC-V SPI controller</h2>
 <p>I built an 8-bit, full-duplex SPI master in Verilog. Four memory-mapped registers let C firmware set up a transfer, write the transmit byte, read the received byte, and check the status.</p>
-<h3>Try an SPI loopback</h3><p>Toggle any bit, then send the byte to update the homepage traces. This browser simulation connects the output (MOSI) directly to the input (MISO). In Mode 0 the receiver samples each bit on the rising clock edge.</p>
+<h3>Try an SPI loopback</h3><p>Toggle a bit and send the byte to redraw the traces and the orange waveform beside my name. This browser simulation connects the output (MOSI) directly to the input (MISO). In Mode 0 the receiver samples each bit on the rising clock edge.</p>
 <div class="lab">
 <div id="bits" role="group" aria-label="Transmit bits, most significant first"></div>
 <div class="lab-row"><span id="tx"></span><button class="btn primary" id="send">Send byte</button></div>
