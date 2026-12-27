@@ -10,8 +10,8 @@ Engineering portfolio focused on VLSI, digital design and FPGA development at LN
 
 ## Run locally
 
-From the repository root, run `python3 -m http.server 8000` and open [localhost:8000](http://localhost:8000). No build step or package installation is needed.
+From the repository root, run `python3 -m http.server 8000` and open [localhost:8000](http://localhost:8000). The résumé links open a pre-addressed email request. No build step or package installation is needed.
 
 ## Deployment
 
-Serve the repository root as a static site. Keep `index.html`, `styles.css`, `main.js`, the résumé PDF, and the `images/` and `fonts/` directories together. Font licences are included in `fonts/`.
+Serve the repository root as a static site. Keep `index.html`, `styles.css`, `main.js`, and the `images/` and `fonts/` directories together. Font licences are included in `fonts/`.

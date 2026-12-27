@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amritanshu Kumar Shandilya — VLSI &amp; Digital Design</title>
+<meta name="description" content="Engineering portfolio of Amritanshu Kumar Shandilya, an ECE undergraduate at LNMIIT Jaipur working on digital design, FPGA acceleration, and RISC-V peripherals.">
+<link rel="icon" href="images/aks.svg">
+<link rel="preload" as="font" href="fonts/Inter_700Bold.woff" type="font/woff" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script defer src="main.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.17c-3.21.7-3.89-1.36-3.89-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.77.12 3.06a4.5 4.5 0 0 1 1.19 3.1c0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.18c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+<symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M3 1.5h18A1.5 1.5 0 0 1 22.5 3v18a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 21V3A1.5 1.5 0 0 1 3 1.5Zm1.5 8H8v10H4.5Zm1.75-5.2a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 1 0 0-3.8Zm4 5.2h3.28v1.36a3.57 3.57 0 0 1 3.1-1.62c3.1 0 3.6 1.94 3.6 4.68v5.58h-3.42v-5c0-1.24-.02-2.8-1.69-2.8-1.72 0-1.96 1.32-1.96 2.71v5.09h-2.91Z"/></symbol>
+
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+<symbol id="wave" viewBox="0 0 38 20"><path d="M1 15h6V4h8v11h8V4h8v11h6" stroke-width="2.6" stroke-linejoin="miter" stroke-linecap="butt"/></symbol>
+</svg>
+<a href="#projects" class="skip">Skip to projects</a>
+<header><div class="wrap topbar">
+<a class="brand" href="#home" aria-label="Amritanshu Kumar Shandilya, home"><img src="images/aks.svg" alt="" width="81" height="27"></a>
+<nav id="menu" aria-label="Main"><a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="side"><a class="available" href="#contact">Open to internships</a>
+<div class="socials"><a href="https://github.com/shandi1ya" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg><use href="#github"/></svg></a><a href="https://www.linkedin.com/in/shandi1ya/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg><use href="#linkedin"/></svg></a></div></div>
+<button id="toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</div></header>
+<main>
+<section class="hero" id="home">
+<div class="wrap intro">
+<div class="bio">
+<div class="eyebrow"><svg><use href="#wave"/></svg>VLSI &amp; Digital Design</div>
+<h1>Amritanshu<br>Shandilya<span>.</span></h1>
+<p>I’m an ECE undergraduate at LNMIIT Jaipur. I design RTL, build FPGA accelerators, and develop peripherals for RISC-V systems.</p>
+<div class="actions"><a class="btn primary" href="#projects">View projects</a><a class="btn" href="mailto:24uec028@lnmiit.ac.in?subject=Engineering%20resume%20request">Request resume</a></div>
+</div>
+<div class="art" aria-hidden="true">
+<svg id="wires" viewBox="0 0 650 567" fill="none"></svg>
+<img src="images/chip.webp" alt="" fetchpriority="high" width="1250" height="1090">
+</div></div>
+</section>
+<section class="wrap section projects" id="projects">
+<div class="section-top"><h2>Selected projects<span>.</span></h2>
+<div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true" data-filter="all">All</button><button aria-pressed="false" data-filter="fpga">FPGA</button><button aria-pressed="false" data-filter="rtl">RTL</button><button aria-pressed="false" data-filter="embedded">Embedded</button></div></div>
+<div class="project-grid">
+<article data-tags="fpga"><div class="visual zynq"><img src="images/zynq.webp" alt="Illustration of a Zynq development board" width="1000" height="690"></div>
+<div class="details"><div class="meta">FPGA acceleration</div><h3>Brain tumour detection on encrypted MRI data</h3><p>I built an FPGA accelerator for encrypted MRI classification and closed timing at 300&nbsp;MHz.</p><button data-project="mini-project">View project</button></div></article>
+<article data-tags="fpga rtl"><div class="visual scope"><svg class="chart" viewBox="0 0 400 210" role="img" aria-label="SPI timing traces for the byte A6"></svg></div>
+<div class="details"><div class="meta">RTL design</div><h3>RISC-V SPI controller</h3><p>I integrated a Verilog SPI master into an RV32I SoC and compared FPGA loopback results with simulation.</p><button data-project="spi">Try loopback demo</button></div></article>
+<article data-tags="embedded"><div class="visual esp"><img src="images/esp.webp" alt="Illustration of an ESP32 development board" width="1000" height="690"></div>
+<div class="details"><div class="meta">Embedded systems</div><h3>Smart pillow</h3><p>I combined pressure, motion, and sound readings on an ESP32 to flag pauses in breathing.</p><button data-project="pillow">View project</button></div></article>
+</div>
+</section>
+<section id="experience" class="band"><div class="wrap section split">
+<h2>Experience<span>.</span></h2>
+<div><div class="row"><h3>FPGA Design Intern</h3><p class="date">Jun – Jul 2026</p></div>
+<p class="sub">VLSI System Design (VSD) · LNMIIT</p>
+<p>During the VSDSquadron FPGA Mini internship, I wrote bare-metal C firmware and designed peripherals for a RISC-V system. I started with a 32-bit GPIO controller, adding separate registers for data, direction, and readback so each pin could be configured independently.</p>
+<p>I then built an SPI master and checked its behaviour against RTL simulation using bytes captured over UART on the board.</p>
+<div class="links"><a href="https://github.com/shandi1ya/RISC-V-FPGA-IP-Development-Internship" target="_blank" rel="noopener noreferrer">Internship notebook</a><a href="https://github.com/shandi1ya/VSD-FPGA-Internship-Workshop" target="_blank" rel="noopener noreferrer">RTL synthesis labs</a></div>
+</div></div></section>
+<section id="about" class="wrap section split">
+<h2>About me<span>.</span></h2><div>
+<h3>Amritanshu Kumar Shandilya</h3>
+<p class="sub">B.Tech in Electronics and Communication Engineering · 2024–2028</p>
+<p>I study at The LNM Institute of Information Technology in Jaipur. My favourite part of digital design is checking an idea against the hardware, whether that means tracing a single byte through an SPI transfer or finding out why a design won’t fit on an FPGA.</p>
+<p>Outside the lab, I’m part of the IEEE student branch and lead creative work for Desportivos, our sports festival. You can see that side of my work in my <a class="inline" href="https://mancult-pied.vercel.app/" target="_blank" rel="noopener noreferrer">design portfolio</a>.</p>
+<dl><dt>Languages</dt><dd>Verilog, VHDL, C, C++, Python, MATLAB</dd><dt>Tools</dt><dd>Vivado, Vitis HLS, Icarus Verilog, GTKWave, Yosys, Spike</dd><dt>Interfaces</dt><dd>AXI4, AXI4-Lite, SPI, I²C, UART, GPIO</dd></dl>
+</div></section>
+<section id="contact"><div class="wrap section split"><h2>Get in touch<span>.</span></h2><div><p>I’m looking for internships in digital design, FPGA development, and verification.</p>
+<div class="mail"><a href="mailto:24uec028@lnmiit.ac.in">24uec028@lnmiit.ac.in</a><button aria-label="Copy email address" title="Copy email address" id="copyEmail"><svg><use href="#copy"/></svg></button><span role="status"></span></div>
+<div class="links"><a href="https://github.com/shandi1ya" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/shandi1ya/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:24uec028@lnmiit.ac.in?subject=Engineering%20resume%20request">Request resume</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Amritanshu Shandilya</span><a href="#home">Back to top</a></div></footer>
+<dialog aria-labelledby="title"><div class="modal"><button id="close" aria-label="Close project"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button><div id="content"></div></div></dialog>
+<template id="mini-project">
+<div class="meta">Semester 5 mini project · Nov 2026</div>
+<h2 id="title">FPGA accelerator for privacy-preserving brain tumour detection</h2>
+<p>My goal was to speed up an encrypted MRI classification pipeline on a PYNQ-ZU board. The first design needed 128% of the available lookup tables (LUTs), so it couldn’t fit on the FPGA.</p>
+<h3>Sharing the multiplier</h3>
+<p>I built two encryption engines in Vitis HLS C++ for Paillier and Okamoto–Uchiyama (OU). I connected both to one 2048-bit Montgomery multiplier implemented in RTL using DSP48E2 blocks. The revised design used 9.6% of LUTs and 4.2% of DSPs.</p>
+<h3>Integration and timing</h3>
+<p>In Vivado, I connected the accelerator to the Zynq UltraScale+ processing system using AXI4-Lite for control, an AXI master for DDR4 access, and an interrupt for completion.</p>
+<div class="stats"><div>300 MHz<small>Clock frequency</small></div><div>+0.294 ns<small>Setup slack</small></div><div>0<small>Failing endpoints</small></div></div>
+<h3>Verification and results</h3>
+<p>I checked the C simulation and RTL co-simulation outputs against LightPHE and got bit-exact matches. Compared with ARM-only software, I measured a 4.7× speedup for Paillier and 3.0× for OU.</p>
+<p>The encrypted CNN achieved 93% accuracy on the 100 MRI images in my project test set. This result is specific to that experiment.</p>
+</template>
+<template id="spi">
+<div class="meta">VSD internship · Jul 2026</div>
+<h2 id="title">RISC-V SPI controller</h2>
+<p>I built an 8-bit, full-duplex SPI master in Verilog. Four memory-mapped registers let C firmware set up a transfer, write the transmit byte, read the received byte, and check the status.</p>
+<h3>Try an SPI loopback</h3><p>Toggle any bit, then send the byte. This browser simulation connects the output (MOSI) directly to the input (MISO). In Mode 0 the receiver samples each bit on the rising clock edge.</p>
+<div class="lab">
+<div id="bits" role="group" aria-label="Transmit bits, most significant first"></div>
+<div class="lab-row"><span id="tx"></span><button class="btn primary" id="send">Send byte</button></div>
+<svg class="chart" viewBox="0 0 400 210" aria-label="SPI loopback timing diagram" role="img"></svg>
+<div role="status" id="result">Ready to send</div></div>
+<p>On the VSDSquadron FPGA Mini board, the bytes I captured over UART matched my RTL simulation byte for byte.</p>
+<div class="links"><a href="https://github.com/shandi1ya/RISC-V-FPGA-IP-Development-Internship/tree/main/IP" target="_blank" rel="noopener noreferrer">View source</a><a href="https://github.com/shandi1ya/RISC-V-FPGA-IP-Development-Internship/tree/main/Task6/spi_master" target="_blank" rel="noopener noreferrer">Hardware tests</a></div>
+</template>
+<template id="pillow">
+<div class="meta">Embedded systems · Nov 2025</div>
+<h2 id="title">Smart pillow for sleep apnea detection</h2>
+<p>I built an ESP32 prototype that combines three sensor streams to flag breathing patterns that resemble an apnea event.</p>
+<h3>What the pillow senses</h3>
+<dl><dt>Pressure</dt><dd>A force-sensitive resistor tracks changes in pressure on the pillow.</dd><dt>Motion</dt><dd>An MPU6050 supplies motion data over I²C.</dd><dt>Sound</dt><dd>A microphone picks up changes in breathing sounds.</dd></dl>
+<h3>From readings to an alert</h3>
+<p>I wrote the firmware in C using the Arduino IDE. The ESP32 reads the analogue inputs through its ADC and combines them with the motion data. When the firmware flags an apnea-like pattern, it triggers a buzzer.</p>
+<p>This was a student prototype for exploring sensor fusion. It hasn’t been clinically validated.</p>
+</template>
+</body></html>
