@@ -10,7 +10,7 @@ Engineering portfolio focused on VLSI, digital design and FPGA development at LN
 
 ## Run locally
 
-From the repository root, run `python3 -m http.server 8000` and open [localhost:8000](http://localhost:8000). The résumé links open a pre-addressed email request. No build step or package installation is needed.
+From the repository root, run `python3 -m http.server 8000` and open [localhost:8000](http://localhost:8000). The résumé opens in a new tab and can also be downloaded from the contact section. Replace `Amritanshu-Shandilya-Resume.pdf` to update it. No build step or package installation is needed.
 
 ## Deployment
 
