@@ -23,7 +23,6 @@
 <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M3 1.5h18A1.5 1.5 0 0 1 22.5 3v18a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 21V3A1.5 1.5 0 0 1 3 1.5Zm1.5 8H8v10H4.5Zm1.75-5.2a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 1 0 0-3.8Zm4 5.2h3.28v1.36a3.57 3.57 0 0 1 3.1-1.62c3.1 0 3.6 1.94 3.6 4.68v5.58h-3.42v-5c0-1.24-.02-2.8-1.69-2.8-1.72 0-1.96 1.32-1.96 2.71v5.09h-2.91Z"/></symbol>
 
 <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
-<symbol id="wave" viewBox="0 0 38 20"><path d="M1 15h6V4h8v11h8V4h8v11h6" stroke-width="2.6" stroke-linejoin="miter" stroke-linecap="butt"/></symbol>
 <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
 <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></symbol>
 <symbol id="moon" viewBox="0 0 24 24"><path d="M21.4 13A9.5 9.5 0 0 1 11 2.6 9.5 9.5 0 1 0 21.4 13Z"/></symbol>
@@ -35,14 +34,22 @@
 <header><div class="topbar">
 <button id="toggle" aria-expanded="false" aria-controls="menu">Menu<span aria-hidden="true"></span></button>
 <nav id="menu" aria-label="Main">
-<a href="#home" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>Home</a>
-<a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Projects</a>
-<a href="#experience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v3"/><rect x="2" y="7" width="20" height="14" rx="2.5"/></svg>Experience</a>
-<a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M4 21a8 6 0 0 1 16 0"/></svg>About</a>
-<a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Contact</a>
+<a href="#home" aria-current="location"><span aria-hidden="true">01</span>Home</a>
+<a href="#projects"><span aria-hidden="true">02</span>Projects</a>
+<a href="#experience"><span aria-hidden="true">03</span>Experience</a>
+<a href="#about"><span aria-hidden="true">04</span>About</a>
+<a href="#contact"><span aria-hidden="true">05</span>Contact</a>
 </nav>
-<button class="summary-toggle" data-project="profile" aria-label="Recruiter quick view" title="Recruiter quick view"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16q3-5 6 0m3-7h5m-5 4h5"/></svg><span>Quick view</span></button>
-<label class="theme" title="Choose theme"><svg aria-hidden="true"><use href="#moon"/></svg><select aria-label="Colour theme"><option value="dark">Midnight</option><option value="light">Paper</option></select></label>
+<div class="bus" aria-hidden="true">
+<svg viewBox="0 0 360 36" preserveAspectRatio="none">
+<path d="M0 27H104L122 9H360M0 34H108L126 16H238L256 34H360"/>
+<path class="signal" pathLength="1" d="M0 27H104L122 9H360"/>
+</svg>
+</div>
+<button class="summary-toggle" data-project="profile" aria-label="Recruiter quick view" title="Recruiter quick view">Quick view<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button>
+<button type="button" class="theme" aria-label="Switch to Paper" title="Switch to Paper">
+<svg class="sun" aria-hidden="true"><use href="#sun"/></svg><svg class="moon" aria-hidden="true"><use href="#moon"/></svg>
+</button>
 </div></header>
 <main>
 <div class="route" aria-hidden="true"><i></i></div>
@@ -50,7 +57,7 @@
 <div class="wrap intro">
 <div class="bio">
 <div class="eyebrow">VLSI &amp; digital design</div>
-<h1 aria-label="Amritanshu Kumar Shandilya"><span class="line"><span>Amritanshu</span></span> <span class="line"><span>Kumar<button class="wave-button" aria-label="Open SPI waveform simulator" title="Change this waveform in the SPI simulator" data-project="spi"><svg aria-hidden="true" class="signature" viewBox="0 0 208 70" preserveAspectRatio="none"><path fill="none" stroke="currentColor" stroke-width="9"/></svg></button></span></span> <span class="line"><span>Shandilya</span></span></h1>
+<h1 aria-label="Amritanshu Kumar Shandilya"><span class="line"><span>Amritanshu</span></span> <span class="line"><span>Kumar</span></span> <span class="line"><span>Shandilya</span></span></h1>
 <p>I’m an ECE student at LNMIIT Jaipur. I build FPGA accelerators and design <span class="nowrap">RISC-V</span> peripherals in Verilog.</p>
 <div class="actions"><a class="btn primary" href="#projects">View projects<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></a><a class="btn" href="Amritanshu-Shandilya-Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="View resume (PDF, opens in a new tab)">View resume<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><div class="socials"><a href="https://github.com/shandi1ya" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg><use href="#github"/></svg></a><a href="https://www.linkedin.com/in/shandi1ya/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg><use href="#linkedin"/></svg></a></div></div>
 </div>
@@ -179,7 +186,7 @@
 <div class="meta">VSD internship · Jul 2026</div>
 <h2 id="title">RISC-V SPI controller</h2>
 <p>I built an 8-bit, full-duplex SPI master in Verilog. Four memory-mapped registers let C firmware set up a transfer, write the transmit byte, read the received byte, and check the status.</p>
-<h3>Try an SPI loopback</h3><p>Toggle a bit and send the byte to redraw the traces and the orange waveform beside my name. This browser simulation connects the output (MOSI) directly to the input (MISO). In Mode 0 the receiver samples each bit on the rising clock edge.</p>
+<h3>Try an SPI loopback</h3><p>Toggle a bit and send the byte to update the SPI traces. This browser simulation connects the output (MOSI) directly to the input (MISO). In Mode 0 the receiver samples each bit on the rising clock edge.</p>
 <div class="slot"></div>
 <h3 id="evidence">From simulation to hardware</h3>
 <p>On the VSDSquadron FPGA Mini board, the bytes I captured over UART matched my RTL simulation byte for byte.</p>

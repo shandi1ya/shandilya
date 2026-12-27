@@ -57,15 +57,18 @@ assert re.sub('<[^>]+>', '', heading).strip() == 'Amritanshu Kumar Shandilya'
 assert (site/'fonts/shandilya.woff').read_bytes()[:4] == b'wOFF'
 assert re.findall(r'class="pin [^"]+"[^>]+><span></span>([^<]*)</button>',html)==['Lid','Die','Substrate','Pins']
 assert 'id="separation" type="range"' in html
-assert 'class="signature"' in html
+assert '<button' not in heading and '<svg' not in heading
+assert 'class="edit-wave" data-project="spi"' in html
 print('Verified name, font, chip annotations and separation slider')
 
 assert all(html.count('id="'+x+'"')==1 for x in ('profile','gates','speed','sleep-lab','lut-lab','spi-lab','skills','gate','pager'))
 assert html.count('class="dock"')==html.count('class="slot"')==3
 assert 'Open to internships' not in html
 assert all('data-theme="dark"' in (site/name).read_text() for name in ('index.html','404.html'))
-themes=re.search(r'<select aria-label="Colour theme">(.*?)</select>',html,re.S).group(1)
-assert re.findall(r'<option value="([^"]+)">([^<]+)</option>',themes)==[('dark','Midnight'),('light','Paper')]
+header=html.split('<header>')[1].split('</header>')[0]
+assert '<select' not in header and 'class="theme" aria-label="Switch to Paper"' in header
+assert re.findall(r'<a href="#([^"]+)"',header)==['home','projects','experience','about','contact']
+assert all(symbol in header for symbol in ('href="#sun"','href="#moon"','data-project="profile"'))
 assert 'href="/#projects"' in (site/'404.html').read_text()
 import xml.etree.ElementTree as ET
 for layer in ('cover','logic','carrier'):

@@ -45,7 +45,9 @@ function markSection(){
   });
   alignHighlight();
 }
-new ResizeObserver(alignHighlight).observe(menu);
+const navSize=new ResizeObserver(alignHighlight);
+navLinks.forEach(link=>navSize.observe(link));
+navSize.observe(menu);
 window.addEventListener('scroll',markSection,{passive:true});
 window.addEventListener('resize',markSection);
 markSection();
@@ -58,17 +60,16 @@ const bench=$('.bench'), assembly=$('.assembly'), model=$('.model');
 const pins=$$('.pin'), info=$('#explanation'), explode=$('#explode');
 const motion=$('#motion'), theme=$('.theme');
 function remember(key,value){try{localStorage.setItem(key,value)}catch{}}
-const themeSelect=$('select',theme);
 function updateTheme(){
-  const choice=root.dataset.theme;
-  const [icon,colour]=choice==='light'?['sun','#f6f3e9']:['moon','#151c2a'];
-  themeSelect.value=choice;
-  $('use',theme).setAttribute('href','#'+icon);
-  $('meta[name="theme-color"]').content=colour;
+  const light=root.dataset.theme==='light';
+  const label=light?'Switch to Midnight':'Switch to Paper';
+  theme.title=label;
+  theme.setAttribute('aria-label',label);
+  $('meta[name="theme-color"]').content=light?'#f6f3e9':'#151c2a';
 }
 updateTheme();
-themeSelect.onchange=()=>{
-  root.dataset.theme=themeSelect.value;
+theme.onclick=()=>{
+  root.dataset.theme=root.dataset.theme==='light'?'dark':'light';
   remember('portfolio-theme',root.dataset.theme);
   updateTheme();
 };
@@ -180,8 +181,6 @@ const hex=b=>'0x'+parseInt(b.join(''),2).toString(16).toUpperCase().padStart(2,'
 function showByte(bits){
   const graph=$('.signals svg');
   $('#byte').textContent=hex(bits);
-  // Echo the eight data levels from the SPI demo in the display lettering.
-  $('.signature path').setAttribute('d','M0 60H12'+bits.map(b=>'V'+(b?10:60)+'h23').join('')+'V60H208');
   graph.parentElement.setAttribute('aria-label','Simulated clock, transmit and receive traces for byte '+hex(bits));
   graph.innerHTML=[17,42,67].map((y,row)=>{
     let d='M0 '+y;
@@ -427,7 +426,7 @@ function openProject(id,trigger){
   if(trigger?.hasAttribute('data-evidence')){
     $('#evidence').scrollIntoView({block:'start',behavior:'instant'});
     $('.proof [aria-pressed=true]').focus({preventScroll:true});
-  }else if(trigger?.matches('.wave-button,.edit-wave')){
+  }else if(trigger?.matches('.edit-wave')){
     $('#spi-lab').scrollIntoView({block:'center',behavior:'instant'});
     $('#bits button').focus({preventScroll:true});
   }else $('#close').focus({preventScroll:true});
