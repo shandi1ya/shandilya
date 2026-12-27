@@ -30,6 +30,7 @@
 <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 6v12m7-12v12" stroke-width="3.5"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M7 5v14l11-7z" fill="currentColor"/></symbol>
+<symbol id="draft" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18m6-18v18"/></symbol>
 </svg>
 <a href="#projects" class="skip">Skip to projects</a>
 <header><div class="topbar">
@@ -42,14 +43,16 @@
 <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>Contact</a>
 </nav>
 <a class="available" href="#contact">Open to internships</a>
-<button class="theme" aria-label="Switch to dark mode" title="Switch colour theme"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+<button class="summary-toggle" data-project="profile" aria-label="Recruiter quick view" title="Recruiter quick view"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16q3-5 6 0m3-7h5m-5 4h5"/></svg><span>Quick view</span></button>
+<label class="theme" title="Choose theme"><svg aria-hidden="true"><use href="#sun"/></svg><select aria-label="Colour theme"><option value="light">Paper</option><option value="dark">Midnight</option><option value="blueprint">Blueprint</option></select></label>
 </div></header>
 <main>
+<div class="route" aria-hidden="true"><i></i></div>
 <section class="hero" id="home">
 <div class="wrap intro">
 <div class="bio">
 <div class="eyebrow">VLSI &amp; digital design</div>
-<h1><span class="line"><span>Amritanshu</span></span> <span class="line"><span>Kumar<svg aria-hidden="true" class="signature" viewBox="0 0 208 70" preserveAspectRatio="none"><path fill="none" stroke="currentColor" stroke-width="9"/></svg></span></span> <span class="line"><span>Shandilya</span></span></h1>
+<h1 aria-label="Amritanshu Kumar Shandilya"><span class="line"><span>Amritanshu</span></span> <span class="line"><span>Kumar<button class="wave-button" aria-label="Open SPI waveform simulator" title="Change this waveform in the SPI simulator" data-project="spi"><svg aria-hidden="true" class="signature" viewBox="0 0 208 70" preserveAspectRatio="none"><path fill="none" stroke="currentColor" stroke-width="9"/></svg></button></span></span> <span class="line"><span>Shandilya</span></span></h1>
 <p>I’m an ECE student at LNMIIT Jaipur. I build FPGA accelerators and design <span class="nowrap">RISC-V</span> peripherals in Verilog.</p>
 <div class="actions"><a class="btn primary" href="#projects">View projects<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></a><a class="btn" href="Amritanshu-Shandilya-Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="View resume (PDF, opens in a new tab)">View resume<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><div class="socials"><a href="https://github.com/shandi1ya" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg><use href="#github"/></svg></a><a href="https://www.linkedin.com/in/shandi1ya/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg><use href="#linkedin"/></svg></a></div></div>
 </div>
@@ -63,9 +66,10 @@
 <circle cx="318" cy="278" r="239" fill="var(--orange)"/>
 <circle cx="318" cy="278" r="239" fill="url(#screen)" opacity=".43"/>
 <path d="M320 8v550M31 278h573M115 116v292M526 93v303M338 201v306" stroke="currentColor" opacity=".64" stroke-dasharray="5 6"/>
-<path d="M32 30h23m-11.5-11.5v23M588 30h23m-11.5-11.5v23M32 534h23m-11.5-11.5v23M588 534h23m-11.5-11.5v23" stroke="currentColor" stroke-width="1.5"/>
+<path d="M32 30h23m-11.5-11.5v23M588 30h23m-11.5-11.5v23M588 534h23m-11.5-11.5v23" stroke="currentColor" stroke-width="1.5"/>
 <path d="m98 474 197-94 248 91-207 99z" fill="url(#hatch)" opacity=".45"/>
 </svg>
+<svg class="dimensions" viewBox="0 0 640 580" aria-hidden="true" fill="none" stroke="currentColor"><path d="M113 36V10m410 26V10M113 22H523m-416 6 12-12m398 12 12-12M49 141H16m33 300H16M27 141v300m-6-294 12-12m-12 312 12-12" stroke-width="1.3"/><g stroke="none" fill="currentColor"><text x="320" y="16" text-anchor="middle">W = 1.00</text><text x="320" y="573" text-anchor="middle">SHD-01 / EXPLODED VIEW · NTS</text></g></svg>
 <div class="layers">
 <button class="model" aria-label="Assemble chip" type="button">
 <span class="slice base"><img src="images/carrier.svg" alt="" width="640" height="580" fetchpriority="high"></span>
@@ -76,12 +80,13 @@
 <div class="annotations">
 <svg viewBox="0 0 640 580" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
 <path d="M443 122h79l39 -39h55M198 269H94l-42-42H18M490 414h72l40 40h14"/>
-<g fill="currentColor"><circle cx="443" cy="122" r="4"/><circle cx="198" cy="269" r="4"/><circle cx="490" cy="414" r="4"/></g></svg>
+<g fill="currentColor"><circle cx="443" cy="122" r="4"/><circle cx="198" cy="269" r="4"/><circle cx="490" cy="414" r="4"/></g><path d="M197 483h-62l-45 37H57"/><circle cx="197" cy="483" r="4" fill="currentColor"/></svg>
 <button class="pin cover" aria-label="Inspect package lid" title="Package lid" aria-expanded="false" aria-controls="explanation"><span></span>Lid</button>
 <button class="pin die" aria-label="Inspect silicon die" title="Silicon die" aria-expanded="false" aria-controls="explanation"><span></span>Die</button>
 <button class="pin pcb" aria-label="Inspect substrate" title="Substrate" aria-expanded="false" aria-controls="explanation"><span></span>Substrate</button>
+<button class="pin pads" aria-label="Inspect package pins" title="Pins" aria-expanded="false" aria-controls="explanation"><span></span>Pins</button>
 </div>
-<div id="explanation" hidden role="status"><b></b><p></p><button type="button" aria-label="Close layer details">×</button></div>
+<div id="explanation" hidden role="group" aria-label="Layer details"><b></b><p></p><a class="inline" href="#about">About me</a><button type="button" aria-label="Close layer details">×</button></div>
 </div>
 <div class="part-controls"><button id="explode" type="button" role="switch" aria-checked="true" aria-label="Exploded view" title="Assemble chip"><svg aria-hidden="true"><use href="#layers"/></svg><span>Assemble chip</span></button>
 <input id="separation" type="range" min="0" max="100" value="100" aria-label="Chip layer separation" aria-valuetext="Fully exploded" title="Drag to separate the chip layers">
@@ -100,21 +105,47 @@
 <div class="section-top"><h2>Selected projects</h2>
 <div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true" data-filter="all">All</button><button aria-pressed="false" data-filter="fpga">FPGA</button><button aria-pressed="false" data-filter="rtl">RTL</button><button aria-pressed="false" data-filter="embedded">Embedded</button></div></div>
 <div class="project-grid">
-<article data-tags="fpga"><div class="visual zynq"><img loading="lazy" src="images/zynq.webp" alt="Illustration of a Zynq development board" width="1000" height="690"></div>
-<div class="details"><div class="meta">FPGA acceleration</div><h3>Brain tumour detection on encrypted MRI data</h3><p>My first design needed 128% of the available LUTs. Sharing one multiplier brought that down to 9.6%.</p><button class="detail-link" data-project="mini-project">View case study</button></div></article>
-<article data-tags="fpga rtl"><div class="visual scope"><svg class="chart" viewBox="0 0 400 210" role="img" aria-label="SPI timing traces for the byte A6"></svg></div>
-<div class="details"><div class="meta">RTL design</div><h3>RISC-V SPI controller</h3><p>I wrote an SPI master in Verilog and checked each byte from the FPGA against the simulation.</p><button class="detail-link" data-project="spi">Try loopback demo</button></div></article>
-<article data-tags="embedded"><div class="visual esp"><img loading="lazy" src="images/esp.webp" alt="Illustration of an ESP32 development board" width="1000" height="690"></div>
-<div class="details"><div class="meta">Embedded systems</div><h3>Smart pillow</h3><p>An ESP32 combines pressure, movement, and sound to flag possible pauses in breathing.</p><button class="detail-link" data-project="pillow">View case study</button></div></article>
-</div>
-</section>
+<article data-tags="fpga" id="fpga-work">
+<div class="details"><div class="meta">01 / FPGA acceleration</div><h3>Brain tumour detection on encrypted MRI data</h3>
+<p>My first design needed more logic than the FPGA had. Sharing one multiplier brought LUT use down from 128% to 9.6%.</p>
+<button class="detail-link" data-project="mini-project">View case study ↗</button></div>
+<div class="dock"><div class="instrument util" id="lut-lab">
+<div class="instrument-title"><span>PYNQ-ZU / LUT usage</span><small>Design comparison</small></div>
+<div class="lut-body"><div><output id="usage">9.6%</output><p id="headroom">90.4% of LUTs free</p></div><img loading="lazy" src="images/zynq.webp" width="1000" height="690" alt="Illustration of a Zynq development board"></div>
+<div class="capacity"><i></i><b>100%</b></div>
+<div class="choices" aria-label="Design revision" role="group"><button aria-pressed="false">First design</button><button aria-pressed="true">Shared multiplier</button></div>
+</div></div></article>
+<article data-tags="fpga rtl">
+<div class="details"><div class="meta">02 / RTL design</div><h3>RISC-V SPI controller</h3>
+<p>Change the bits or clock speed and send a byte. In this simulation, the output loops back to the input. Each rising edge samples one bit.</p>
+<button class="detail-link" data-project="spi">See hardware tests ↗</button></div>
+<div class="dock"><div class="lab instrument" id="spi-lab">
+<div class="instrument-title"><span>SPI / Mode 0</span><label>Clock <select id="speed" aria-label="Simulated SPI clock"><option value="2">2 Hz</option><option value="5" selected>5 Hz</option><option value="10">10 Hz</option></select></label></div>
+<div id="bits" role="group" aria-label="Transmit bits, most significant first"></div>
+<svg class="chart" viewBox="0 0 400 210" aria-label="SPI loopback timing diagram" role="img"></svg>
+<div class="lab-row"><span id="tx"></span><button class="btn primary" id="send">Send byte</button></div>
+<div role="status" id="result">Ready to send</div></div></div></article>
+<article data-tags="embedded">
+<div class="details"><div class="meta">03 / Embedded systems</div><h3>Smart pillow</h3>
+<p>My ESP32 prototype combines pressure, motion and sound. Try a simulated pause and compare the three signals with a change in position.</p>
+<button class="detail-link" data-project="pillow">Explore the prototype ↗</button></div>
+<div class="dock"><div class="instrument sensor" id="sleep-lab">
+<div class="instrument-title"><span>ESP32 / Sensor fusion</span><small>Simulated</small></div>
+<svg viewBox="0 0 460 176" role="img" aria-label="Simulated pressure, motion and sound over time"></svg>
+<div class="choices" role="group" aria-label="Simulate breathing patterns"><button aria-pressed="true">Breathing</button><button aria-pressed="false">Pause</button><button aria-pressed="false">Movement</button></div>
+<p role="status" id="pattern"></p>
+</div></div></article>
+</div></section>
 <section id="experience" class="band"><div class="wrap section split">
-<h2>Experience</h2>
-<div><div class="row"><h3>FPGA Design Intern</h3><p class="date">Jun – Jul 2026</p></div>
+<h2>Engineering journey</h2><div class="journey">
+<details open><summary><span>Nov 2026</span>Semester 5 mini project</summary><p>I redesigned the accelerator to fit the PYNQ-ZU and closed timing at 300 MHz with +0.294 ns of setup slack.</p><button class="inline" data-project="mini-project">Compare both designs ↗</button></details>
+<details open><summary><span>Jun – Jul 2026</span>FPGA Design Intern</summary>
 <p class="sub">VLSI System Design (VSD) · LNMIIT</p>
-<p>During the VSDSquadron FPGA Mini internship, I wrote bare-metal C firmware and designed peripherals for a RISC-V system. I started with a 32-bit GPIO controller, adding separate registers for data, direction, and readback so each pin could be configured independently.</p>
-<p>I then built an SPI master and checked its behaviour against RTL simulation using bytes captured over UART on the board.</p>
-<div class="links"><a href="https://github.com/shandi1ya/RISC-V-FPGA-IP-Development-Internship" target="_blank" rel="noopener noreferrer">Internship notebook</a><a href="https://github.com/shandi1ya/VSD-FPGA-Internship-Workshop" target="_blank" rel="noopener noreferrer">RTL synthesis labs</a></div>
+<p>I started with a 32-bit GPIO controller and wrote bare-metal C firmware. Then I built an SPI master, simulated it and checked the UART output on the VSDSquadron FPGA Mini board.</p>
+<div class="evidence-preview"><button data-project="spi" data-evidence="0"><img alt="FPGA board and USB adapter" loading="lazy" src="images/board.jpg" width="960" height="1280">Board</button><button data-project="spi" data-evidence="1"><img alt="Simulation traces in GTKWave" loading="lazy" src="images/gtkwave.png" width="1920" height="922">GTKWave</button><button data-project="spi" data-evidence="2"><img alt="Captured UART output" loading="lazy" src="images/uart.png" width="1920" height="922">UART</button></div>
+<div class="links"><a href="https://github.com/shandi1ya/RISC-V-FPGA-IP-Development-Internship" target="_blank" rel="noopener noreferrer">Internship notebook</a><a href="https://github.com/shandi1ya/VSD-FPGA-Internship-Workshop" target="_blank" rel="noopener noreferrer">RTL synthesis labs</a></div></details>
+<details><summary><span>Nov 2025</span>Smart pillow prototype</summary><p>I wrote C firmware to bring pressure, movement and microphone readings together on an ESP32.</p><button class="inline" data-project="pillow">Try the sensor demo ↗</button></details>
+<details><summary><span>2024 – 2028</span>Electronics &amp; Communication Engineering</summary><p>I joined the B.Tech programme at LNMIIT Jaipur in 2024. I expect to graduate in 2028.</p><a class="inline" href="#skills">Languages and tools ↓</a></details>
 </div></div></section>
 <section id="about" class="wrap section split">
 <h2>About me</h2><div>
@@ -122,22 +153,24 @@
 <p class="sub">B.Tech in Electronics and Communication Engineering · 2024–2028</p>
 <p>I study at The LNM Institute of Information Technology in Jaipur. My favourite part of digital design is checking an idea against the hardware, whether that means tracing a single byte through an SPI transfer or finding out why a design won’t fit on an FPGA.</p>
 <p>Outside the lab, I’m part of the IEEE student branch and lead creative work for Desportivos, our sports festival. You can see that side of my work in my <a class="inline" href="https://mancult-pied.vercel.app/" target="_blank" rel="noopener noreferrer">design portfolio</a>.</p>
-<dl><dt>Languages</dt><dd>Verilog, VHDL, C, C++, Python, MATLAB</dd><dt>Tools</dt><dd>Vivado, Vitis HLS, Icarus Verilog, GTKWave, Yosys, Spike</dd><dt>Interfaces</dt><dd>AXI4, AXI4-Lite, SPI, I²C, UART, GPIO</dd></dl>
+<dl id="skills" tabindex="-1"><dt>Languages</dt><dd>Verilog, VHDL, C, C++, Python, MATLAB</dd><dt>Tools</dt><dd>Vivado, Vitis HLS, Icarus Verilog, GTKWave, Yosys, Spike</dd><dt>Interfaces</dt><dd>AXI4, AXI4-Lite, SPI, I²C, UART, GPIO</dd></dl>
 </div></section>
 <section id="contact"><div class="wrap section split"><h2>Get in touch</h2><div><p>I’m looking for internships in digital design, FPGA development, and verification.</p>
 <div class="mail"><a href="mailto:24uec028@lnmiit.ac.in">24uec028@lnmiit.ac.in</a><button aria-label="Copy email address" title="Copy email address" id="copyEmail"><svg><use href="#copy"/></svg></button><span role="status"></span></div>
 <div class="links"><a href="https://github.com/shandi1ya" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/shandi1ya/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="Amritanshu-Shandilya-Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="View resume (PDF, opens in a new tab)">View resume</a><a href="Amritanshu-Shandilya-Resume.pdf" download>Download resume</a></div>
 </div></div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 Amritanshu Kumar Shandilya</span><a href="#home">Back to top</a></div></footer>
-<dialog aria-labelledby="title"><div class="modal"><button id="close" aria-label="Close project"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button><div id="content"></div></div></dialog>
+<footer><div class="wrap">
+<button class="clock" data-project="gates" aria-label="Jaipur binary clock. Open the logic gate playground" title="Open logic gate playground"><span class="lamps" aria-hidden="true"></span>Jaipur <time>IST</time></button><span>© 2026 Amritanshu Kumar Shandilya</span><a href="#home">Back to top</a></div></footer>
+<dialog aria-labelledby="title"><div class="modal"><button id="close" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button><div id="content"></div>
+<div id="pager" hidden><button id="prev">← Previous</button><span></span><button id="next">Next →</button></div></div></dialog>
 <template id="mini-project">
 <div class="meta">Semester 5 mini project · Nov 2026</div>
 <h2 id="title">FPGA accelerator for privacy-preserving brain tumour detection</h2>
 <p>My goal was to speed up an encrypted MRI classification pipeline on a PYNQ-ZU board. The first design needed 128% of the available lookup tables (LUTs), so it couldn’t fit on the FPGA.</p>
 <h3>Sharing the multiplier</h3>
 <p>I built two encryption engines in Vitis HLS C++ for Paillier and Okamoto–Uchiyama (OU). I connected both to one 2048-bit Montgomery multiplier implemented in RTL using DSP48E2 blocks. The revised design used 9.6% of LUTs and 4.2% of DSPs.</p>
-<div class="resource" aria-label="LUT usage comparison"><div>First design <b>128%</b></div><div class="meter"><i></i></div><div>Shared multiplier <b>9.6%</b></div><div class="meter reduced"><i></i></div><small>Vertical marker = FPGA capacity</small></div>
+<div class="slot"></div>
 <h3>Integration and timing</h3>
 <p>In Vivado, I connected the accelerator to the Zynq UltraScale+ processing system using AXI4-Lite for control, an AXI master for DDR4 access, and an interrupt for completion.</p>
 <div class="stats"><div>300 MHz<small>Clock frequency</small></div><div>+0.294 ns<small>Setup slack</small></div><div>0<small>Failing endpoints</small></div></div>
@@ -150,22 +183,40 @@
 <h2 id="title">RISC-V SPI controller</h2>
 <p>I built an 8-bit, full-duplex SPI master in Verilog. Four memory-mapped registers let C firmware set up a transfer, write the transmit byte, read the received byte, and check the status.</p>
 <h3>Try an SPI loopback</h3><p>Toggle a bit and send the byte to redraw the traces and the orange waveform beside my name. This browser simulation connects the output (MOSI) directly to the input (MISO). In Mode 0 the receiver samples each bit on the rising clock edge.</p>
-<div class="lab">
-<div id="bits" role="group" aria-label="Transmit bits, most significant first"></div>
-<div class="lab-row"><span id="tx"></span><button class="btn primary" id="send">Send byte</button></div>
-<svg class="chart" viewBox="0 0 400 210" aria-label="SPI loopback timing diagram" role="img"></svg>
-<div role="status" id="result">Ready to send</div></div>
+<div class="slot"></div>
+<h3 id="evidence">From simulation to hardware</h3>
 <p>On the VSDSquadron FPGA Mini board, the bytes I captured over UART matched my RTL simulation byte for byte.</p>
+<div class="proof"><div class="choices" role="group" aria-label="Hardware test evidence"><button aria-pressed="true">Board</button><button aria-pressed="false">GTKWave</button><button aria-pressed="false">UART</button></div>
+<figure><a target="_blank" rel="noopener noreferrer" href="images/board.jpg"><img width="960" height="1280" src="images/board.jpg" alt="Board and USB adapter"></a><figcaption></figcaption></figure></div>
 <div class="links"><a href="https://github.com/shandi1ya/RISC-V-FPGA-IP-Development-Internship/tree/main/IP" target="_blank" rel="noopener noreferrer">View source</a><a href="https://github.com/shandi1ya/RISC-V-FPGA-IP-Development-Internship/tree/main/Task6/spi_master" target="_blank" rel="noopener noreferrer">Hardware tests</a></div>
 </template>
 <template id="pillow">
 <div class="meta">Embedded systems · Nov 2025</div>
 <h2 id="title">Smart pillow for sleep apnea detection</h2>
 <p>I built an ESP32 prototype that combines three sensor streams to flag breathing patterns that resemble an apnea event.</p>
-<h3>What the pillow senses</h3>
+<div class="slot"></div><h3>What the pillow senses</h3><img class="esp-art" src="images/esp.webp" width="1000" height="690" alt="Illustration of an ESP32 board">
 <dl><dt>Pressure</dt><dd>A force-sensitive resistor tracks changes in pressure on the pillow.</dd><dt>Motion</dt><dd>An MPU6050 supplies motion data over I²C.</dd><dt>Sound</dt><dd>A microphone picks up changes in breathing sounds.</dd></dl>
 <h3>From readings to an alert</h3>
 <p>I wrote the firmware in C using the Arduino IDE. The ESP32 reads the analogue inputs through its ADC and combines them with the motion data. When the firmware flags an apnea-like pattern, it triggers a buzzer.</p>
 <p>This was a student prototype for exploring sensor fusion. It hasn’t been clinically validated.</p>
+</template>
+<template id="profile">
+<div class="meta">Quick view / Open to internships</div>
+<h2 id="title">Amritanshu Kumar Shandilya</h2>
+<p>Digital design, FPGA development and verification</p>
+<dl><dt>Education</dt><dd>B.Tech ECE, LNMIIT Jaipur · Class of 2028</dd>
+<dt>Experience</dt><dd>FPGA Design Intern at VSD · Jun – Jul 2026</dd>
+<dt>Skills</dt><dd>Verilog, VHDL, C/C++, Python, Vivado, Vitis HLS, GTKWave</dd>
+<dt>Results</dt><dd>Reduced accelerator LUT usage from 128% to 9.6%. Verified an SPI controller against UART captures on an FPGA.</dd></dl>
+<div class="links"><a href="Amritanshu-Shandilya-Resume.pdf" target="_blank" rel="noopener noreferrer">View resume ↗</a><a href="mailto:24uec028@lnmiit.ac.in">Email me</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/shandi1ya">GitHub ↗</a></div>
+</template>
+<template id="gates">
+<div class="meta">Jaipur / Binary clock</div><h2 id="title">Logic playground</h2>
+<p>Each row of the clock shows hours, minutes or seconds in binary. Try a gate below to see how two bits produce one output.</p>
+<div class="instrument gate-lab">
+<div class="instrument-title"><label>Gate <select id="gate"><option>AND</option><option>OR</option><option selected>XOR</option><option>NAND</option><option>NOR</option><option>XNOR</option></select></label><output id="gate-result"></output></div>
+<div class="gate-board"><div><button aria-pressed="true">A = 1</button><button aria-pressed="false">B = 0</button></div>
+<svg viewBox="0 0 250 112" aria-hidden="true" fill="none" stroke-width="3" stroke="currentColor"><path d="M0 29H95"/><path d="M0 83H95"/><path d="M165 56H250"/><g></g></svg><b id="led"></b></div>
+<table><thead><tr><th>A</th><th>B</th><th>Output</th></tr></thead><tbody></tbody></table></div>
 </template>
 </body></html>

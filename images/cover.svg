@@ -1,4 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 580" fill="#171920" stroke="#171920" stroke-linejoin="round">
+<svg id="blueprint" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 580" fill="#171920" stroke="#171920" stroke-linejoin="round">
+<style>
+svg:target{stroke:#def6ff;fill:#def6ff}
+svg:target [stroke="#171920"]{stroke:#d7edff}
+svg:target [fill="#171920"]{fill:#daefff}
+svg:target [fill="#faf7e9"],svg:target [fill="#f8f5e6"],svg:target [fill="#f7eccc"]{fill:#0b326b}
+svg:target [stroke="#faf7e9"],svg:target [stroke="#f5f1df"]{stroke:#0b326b}
+svg:target [fill="#898a84"]{fill:#4892cf}
+svg:target [stroke="#ff5025"]{stroke:#65d8ff}
+svg:target [fill="#ff5025"]{fill:#3681c0}
+</style>
 <defs>
 <pattern id="dots" width="3.5" height="3.5" patternUnits="userSpaceOnUse"><circle cx="1.75" cy="1.75" r=".78" stroke="none"/></pattern>
 <pattern id="lines" patternUnits="userSpaceOnUse" width="3" height="4"><path d="M1 0v4" stroke="#f5f1df" stroke-width=".82"/></pattern>

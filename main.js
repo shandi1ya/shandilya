@@ -33,7 +33,8 @@ function alignHighlight(){
 }
 function markSection(){
   const range=document.documentElement.scrollHeight-innerHeight;
-  header.style.setProperty('--progress',range>0?Math.min(1,Math.max(0,scrollY/range)):0);
+  const progress=range>0?Math.min(1,Math.max(0,scrollY/range)):0;
+  document.documentElement.style.setProperty('--progress',progress);
   const last = window.innerHeight+window.scrollY >= document.documentElement.scrollHeight - 3;
   const selected = last ? sections.length-1 : Math.max(0,sections.findLastIndex(s=>s.getBoundingClientRect().top<=innerHeight*.34));
   if(active===selected)return;
@@ -57,17 +58,22 @@ const bench=$('.bench'), assembly=$('.assembly'), model=$('.model');
 const pins=$$('.pin'), info=$('#explanation'), explode=$('#explode');
 const motion=$('#motion'), theme=$('.theme');
 function remember(key,value){try{localStorage.setItem(key,value)}catch{}}
+const themeSelect=$('select',theme);
 function updateTheme(){
-  const light=root.dataset.theme==='light';
-  $('use',theme).setAttribute('href',light?'#moon':'#sun');
-  theme.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
-  $('meta[name="theme-color"]').content=light?'#f6f3e9':'#151c2a';
+  const choice=root.dataset.theme;
+  const [icon,colour]={light:['sun','#f6f3e9'],dark:['moon','#151c2a'],blueprint:['draft','#0b326b']}[choice];
+  themeSelect.value=choice;
+  $$('.slice img').forEach(img=>{
+    const src=img.getAttribute('src').split('#')[0]+(choice==='blueprint'?'#blueprint':'');
+    if(img.getAttribute('src')!==src)img.src=src;
+  });
+  $('use',theme).setAttribute('href','#'+icon);
+  $('meta[name="theme-color"]').content=colour;
 }
 updateTheme();
-theme.onclick=()=>{
-  const light=root.dataset.theme!=='light';
-  root.dataset.theme=light?'light':'dark';
-  remember('aks-light',String(light));
+themeSelect.onchange=()=>{
+  root.dataset.theme=themeSelect.value;
+  remember('portfolio-theme',root.dataset.theme);
   updateTheme();
 };
 const still=()=>root.classList.contains('paused')||reducesMotion.matches;
@@ -100,9 +106,10 @@ assembly.onpointermove=e=>{
 };
 assembly.onpointerleave=resetPosition;
 const descriptions=[
-  ['Package lid','The top cover protects the die and helps spread heat away from it.'],
-  ['Silicon die','The transistors and wiring here implement the processor’s logic and memory.'],
-  ['Substrate','Conductive tracks route power and signals between the die and the external pins.']
+  ['Package lid','#about','About me','The top cover protects the die and helps spread heat away from it.'],
+  ['Silicon die','#projects','Selected projects','The transistors and wiring here implement the processor’s logic and memory.'],
+  ['Substrate','#skills','Skills and tools','Conductive tracks route power and signals between the die and the external pins.'],
+  ['Pins','#contact','Get in touch','Pins connect the package to the board and carry signals in and out.']
 ];
 let inspected=null;
 function hideInfo(focus=false){
@@ -115,15 +122,20 @@ pins.forEach((pin,index)=>pin.onclick=()=>{
   const close=inspected===pin;
   hideInfo();
   if(close)return;
+  if(Number(separation.value)<100)separate(100);
   inspected=pin;
   resetPosition();
   pin.setAttribute('aria-expanded','true');
   $('b',info).textContent=descriptions[index][0];
-  $('p',info).textContent=descriptions[index][1];
-  info.style.setProperty('--top',['31%','22%','40%'][index]);
+  $('a',info).href=descriptions[index][1];
+  $('a',info).textContent=descriptions[index][2]+' →';
+  $('p',info).textContent=descriptions[index][3];
+  info.style.setProperty('--top',['31%','22%','40%','19%'][index]);
   info.style.setProperty('--left',index===1?'18%':'6%');
   info.hidden=false;
+  $('a',info).focus({preventScroll:true});
 });
+$('a',info).onclick=()=>hideInfo();
 $('button',info).onclick=()=>hideInfo(true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&inspected)hideInfo(true)});
 document.addEventListener('click',e=>{if(!assembly.contains(e.target))hideInfo()});
@@ -143,8 +155,25 @@ function separate(percent,instant=false){
   separation.value=percent;
   separation.setAttribute('aria-valuetext',percent===0?'Assembled':percent===100?'Fully exploded':percent+'% separated');
 }
-separation.oninput=()=>separate(Number(separation.value),true);
-model.onclick=explode.onclick=()=>separate(Number(separation.value)>0?0:100);
+// Stop automatic assembly after deliberate interaction until the visitor returns to the top.
+let manualChip=false;
+separation.oninput=()=>{manualChip=true;separate(Number(separation.value),true)};
+model.onclick=explode.onclick=()=>{manualChip=true;separate(Number(separation.value)>0?0:100)};
+let frame,previousY=scrollY;
+function followScroll(){
+  frame=0;
+  const y=scrollY;
+  const top=bench.getBoundingClientRect().top;
+  const height=bench.offsetHeight;
+  const progress=Math.min(1,Math.max(0,(header.offsetHeight-top)/(.68*height)));
+  if(y<=1 && previousY>2) manualChip=false;
+  previousY=y;
+  if(still() || manualChip || !info.hidden || bench.querySelector(':focus-visible'))return;
+  const spread=Math.round(100*(1-progress));
+  if(Number(separation.value)!==spread) separate(spread,true);
+}
+window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(followScroll)},{passive:true});
+
 if(!still() && scrollY<100 && !location.hash){
   bench.classList.add('start');
   requestAnimationFrame(()=>requestAnimationFrame(()=>bench.classList.remove('start')));
@@ -172,12 +201,13 @@ if('IntersectionObserver' in window){
      if(entry.target.matches('.hero')){root.classList.toggle('offscreen',!entry.isIntersecting);continue}
      if(entry.isIntersecting){
        const el=entry.target;
+       el.classList.add('seen');
        if(!still() && el.animate)el.animate([{opacity:.15,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:560,easing:'cubic-bezier(.18,.8,.27,1)'});
        visible.unobserve(el);
      }
    }
  },{threshold:.035});
- $$('.hero,article,.split>div,.section-top').forEach(el=>visible.observe(el));
+ $$('.hero,article,.split>div,.section-top,.split>h2,.journey details').forEach(el=>visible.observe(el));
 }
 const filters=$$('[data-filter]');
 filters.forEach(btn => btn.onclick=()=>{
@@ -214,10 +244,9 @@ function plot(svg,bits){
   html+=label(12,177,'CS_n')+path('M55 161H64V182H380V161H389','#ff7137');
   svg.innerHTML=html;
 }
-plot($('.scope .chart'), initial);
+
 const modal=$('dialog');
 const content=$('#content');
-let loopTimer;
 function loopback(){
   const bits=initial.slice();
   const wrap=$('#bits');
@@ -231,7 +260,7 @@ function loopback(){
       btn.setAttribute('aria-pressed',String(!!bits[i]));
     });
     $('#tx').textContent='TX '+hex(bits);
-    result.textContent='Ready to send';
+    result.textContent='8 cycles · '+(8/Number($('#speed').value)).toFixed(1)+' s simulated';
     plot(svg,bits);
   }
   bits.forEach((_,i)=>{
@@ -240,11 +269,14 @@ function loopback(){
     b.onclick=()=>{bits[i]^=1;update()};
     wrap.append(b);
   });
+  const rate=$('#speed');
+  rate.onchange=update;
   update();
   send.onclick=()=>{
-    const controls=[$('#send'),...$$('#bits button')];
+    const controls=[send,$('#speed'),...$$('#bits button')];
     controls.forEach(b=>b.disabled=true);
     const rx=[];
+    const interval=1000/Number(rate.value);
     function clock(){
       rx.push(bits[rx.length]);
       result.textContent='RX '+rx.join('').padEnd(8,'·');
@@ -254,58 +286,192 @@ function loopback(){
       if(rx.length===8){
         initial=bits.slice();
         showByte(initial);
-        plot($('.scope .chart'),initial);
-        $('.scope .chart').setAttribute('aria-label','SPI timing traces for byte '+hex(initial));
+
         result.textContent='RX '+hex(rx)+' · '+rx.join('')+' · Match';
         controls.forEach(b=>b.disabled=false);
         plot(svg,bits);
-      } else loopTimer=setTimeout(clock,still()?0:145);
+      } else setTimeout(clock,still()?0:interval);
     }
-    clock();
+    setTimeout(clock,still()?0:interval/2);
   };
 }
-const triggers=$$('[data-project]');
-let quick=false;
-function openProject(id){
-  if(modal.open || !triggers.some(btn=>btn.dataset.project===id)) return;
+loopback();
+
+function choices(group,render,selected=0){
+  const buttons=$$('button',group);
+  function choose(index){
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
+    render(index);
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>choose(i));
+  choose(selected);
+}
+choices($('.util .choices'),index=>{
+  const used=index?9.6:128;
+  $('#usage').textContent=used+'%';
+  $('#headroom').textContent=index?'90.4% of LUTs free':'28% over capacity';
+  $('.capacity i').style.width=used/1.28+'%';
+  $('.capacity').classList.toggle('over',!index);
+},1);
+
+// Synthetic, normalised sensor signals, deliberately separate from the hardware record.
+choices($('.sensor .choices'),mode=>{
+  const colours=['#ffa478','#75e1cb','#d4dafa'];
+  const labels=['Pressure','Motion','Sound'];
+  const note=[
+    'Regular breathing · pressure and sound rise together.',
+    'Pause · pressure stays steady while the sound trace falls quiet.',
+    'Movement · a sudden shift affects all three sensors.'
+  ][mode];
+  const graph=$('.sensor svg');
+  graph.setAttribute('aria-label',note);
+  $('#pattern').textContent=note;
+  graph.innerHTML=(mode?'<rect x="219" y="4" width="120" height="166" fill="#ff82471c"/>':'')+
+    labels.map((label,row)=>{
+      const y=32+55*row;
+      let d='';
+      for(let i=0;i<=360;i++){
+        const t=i*Math.PI/36, middle=i>=120&&i<240;
+        const pulse=Math.sin(t),noise=Math.sin(t*25)*Math.cos(t*7);
+        let amplitude=[pulse*12,2*pulse+noise*2,(1+pulse)*noise*10][row];
+        if(middle&&mode===1)amplitude=noise*.6;
+        if(middle&&mode===2)amplitude=[-9+noise*7,19*noise,15*noise][row];
+        d+=(i?'L':'M')+(99+i)+' '+(y-amplitude).toFixed(1);
+      }
+      return '<text fill="#ebebea" x="1" y="'+(y+4)+'">'+label+'</text><path d="M99 '+y+'h360" stroke="#596270" stroke-dasharray="2 4"/><path class="trace" pathLength="1" d="'+d+'" fill="none" stroke="'+colours[row]+'" stroke-width="2"/>';
+    }).join('');
+});
+
+// Jaipur uses Indian Standard Time throughout the year.
+const localTime=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const lamps=$('.lamps');
+lamps.replaceChildren(...Array.from({length:18},()=>document.createElement('i')));
+function tick(){
+  if(document.hidden)return;
+  const time=localTime.format(new Date());
+  $('.clock time').textContent=time;
+  $('.clock time').dateTime=time;
+  const binary=time.split(':').map(s=>Number(s).toString(2).padStart(6,'0')).join('');
+  [...lamps.children].forEach((light,i)=>light.classList.toggle('on',binary[i]==='1'));
+}
+tick();
+setInterval(tick,1000);
+document.addEventListener('visibilitychange',tick);
+function logicLab(){
+  const inputs=$$('.gate-board button'),gate=$('#gate');
+  const bits=[1,0];
+  function redraw(){
+    const name=gate.value;
+    const fn=(a,b)=>({AND:a&b,OR:a|b,XOR:a^b,NAND:1-(a&b),NOR:1-(a|b),XNOR:1-(a^b)})[name];
+    const output=fn(...bits);
+    $('#led').textContent=output;
+    $('#led').classList.toggle('lit',!!output);
+    $('#gate-result').textContent=bits.join(' '+name+' ')+' = '+output;
+    inputs.forEach((b,i)=>{
+      b.textContent=(i?'B':'A')+' = '+bits[i];
+      b.setAttribute('aria-pressed',String(!!bits[i]));
+    });
+    $$('.gate-board svg>path').forEach((l,i)=>l.style.stroke=(i<2?bits[i]:output)?'#ff8250':'#737b89');
+    const or=name.endsWith('OR');
+    const negated=name.startsWith('N')||name==='XNOR';
+    const body=or?'M65 12Q151 10 187 56Q151 102 65 100Q115 56 65 12Z':'M80 12H139A44 44 0 0 1 139 100H80Z';
+    $('.gate-board g').innerHTML='<path fill="#181e28" d="'+body+'"/>'+
+      (name.includes('X')?'<path d="M52 12Q102 56 52 100"/>':'')+
+      (negated?'<circle cx="195" cy="56" r="10" fill="#181e28"/>':'');
+    $('.gate-lab tbody').innerHTML=[0,1,2,3].map(n=>{
+      const a=n>>1,b=n&1;
+      return '<tr class="'+(a===bits[0]&&b===bits[1]?'selected':'')+'"><td>'+a+'</td><td>'+b+'</td><td>'+fn(a,b)+'</td></tr>';
+    }).join('');
+  }
+  inputs.forEach((input,i)=>input.onclick=()=>{bits[i]^=1;redraw()});
+  gate.onchange=redraw;
+  redraw();
+}
+function evidence(index){
+  const captions=[
+    'VSDSquadron FPGA Mini connected to the CH340 USB-to-UART adapter.',
+    'Five SPI transfers from my RTL simulation, displayed in GTKWave.',
+    'UART capture from the programmed FPGA, checked against the simulation.'
+  ];
+  choices($('.proof .choices'),i=>{
+    const original=$$('.evidence-preview img')[i];
+    const image=$('.proof img');
+    image.src=original.src;
+    image.alt=original.alt;
+    $('.proof a').href=original.src;
+    $('.proof figcaption').textContent=captions[i]+' Open the image for full resolution.';
+  },index);
+}
+
+const projects=['mini-project','spi','pillow'];
+const instruments=$$('.dock>.instrument');
+const docks=$$('.dock');
+const pages=[...projects,'profile','gates'];
+const pager=$('#pager');
+let mounted=-1;
+function returnInstrument(){
+  if(mounted>=0)docks[mounted].append(instruments[mounted]);
+  mounted=-1;
+}
+function openProject(id,trigger){
+  if(!pages.includes(id))return;
+  returnInstrument();
   content.dataset.current=id;
   content.replaceChildren($('#'+id).content.cloneNode(true));
-  if(id==='spi')loopback();
-  modal.showModal();
-  modal.scrollTop=0;
-  if(id==='spi' && document.activeElement===$('#close') && location.hash==='#spi' && quick){
-    $('.lab').scrollIntoView({block:'center',behavior:'instant'});
-    $('#bits button').focus({preventScroll:true});
+  mounted=projects.indexOf(id);
+  pager.hidden=mounted<0;
+  if(mounted>=0){
+    $('.slot',content).append(instruments[mounted]);
+    $('span',pager).textContent=(mounted+1)+' / '+projects.length;
   }
+  if(id==='spi')evidence(Number(trigger?.dataset.evidence||0));
+  if(id==='gates')logicLab();
+  if(!modal.open)modal.showModal();
+  modal.scrollTop=0;
+  if(trigger?.hasAttribute('data-evidence')){
+    $('#evidence').scrollIntoView({block:'start',behavior:'instant'});
+    $('.proof [aria-pressed=true]').focus({preventScroll:true});
+  }else if(trigger?.matches('.wave-button,.edit-wave')){
+    $('#spi-lab').scrollIntoView({block:'center',behavior:'instant'});
+    $('#bits button').focus({preventScroll:true});
+  }else $('#close').focus({preventScroll:true});
+  if(!still())content.animate([{opacity:.25,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:290,easing:'ease-out'});
 }
-triggers.forEach(btn=>btn.onclick=()=>{
+$$('[data-project]').forEach(btn=>btn.onclick=()=>{
   const id=btn.dataset.project;
   if(modal.open)return;
-  quick=btn.classList.contains('edit-wave');
   history.pushState({project:true},'','#'+id);
-  openProject(id);
+  openProject(id,btn);
 });
+function cycle(step){
+  const id=projects[(mounted+step+projects.length)%projects.length];
+  history.replaceState(history.state,'','#'+id);
+  openProject(id);
+}
+$('#prev').onclick=()=>cycle(-1);
+$('#next').onclick=()=>cycle(1);
 function syncProject(){
   const id=location.hash.slice(1);
-  if(modal.open && content.dataset.current!==id)modal.close();
-  else openProject(id);
+  if(pages.includes(id))openProject(id);
+  else if(modal.open)modal.close();
 }
 window.addEventListener('hashchange',syncProject);
-syncProject();
 $('#close').onclick=()=>modal.close();
-modal.addEventListener('click',e=>{if(e.target===modal) modal.close()});
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
 modal.onclose=()=>{
-  quick=false;
-  clearTimeout(loopTimer);
+  if(modal.open)return;
+  returnInstrument();
   content.replaceChildren();
   if(location.hash==='#'+content.dataset.current){
     if(history.state?.project)history.back();
     else {
-      history.replaceState(null,'','#projects');
-      $('#projects').scrollIntoView({behavior:'instant'});
+      const target=projects.includes(content.dataset.current)?'#projects':'#home';
+      history.replaceState(null,'',target);
+      $(target).scrollIntoView({behavior:'instant'});
     }
-  } else openProject(location.hash.slice(1));
+  }
 };
+syncProject();
 let copyTimer;
 $('#copyEmail').onclick=async()=>{
   const status=$('.mail span');
