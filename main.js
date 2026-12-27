@@ -19,12 +19,21 @@ document.addEventListener('click', event => { if(!toggle.contains(event.target))
 document.addEventListener('keydown', event => {
   if(event.key==='Escape' && menu.classList.contains('open')){navOpen(false); toggle.focus()}
 });
+const compactNav = matchMedia('(max-width: 760px)');
+compactNav.addEventListener('change',()=>navOpen(false));
+const header = $('header');
 let active=-1;
 const navLinks = $$('nav a');
 const sections = navLinks.map(a=>$(a.hash));
+function alignHighlight(){
+  if(compactNav.matches || active < 0) return;
+  const link=navLinks[active];
+  menu.style.setProperty('--left',link.offsetLeft+'px');
+  menu.style.setProperty('--width',link.offsetWidth+'px');
+}
 function markSection(){
   const range=document.documentElement.scrollHeight-innerHeight;
-  document.querySelector('header').style.setProperty('--progress',range>0?Math.min(1,Math.max(0,scrollY/range)):0);
+  header.style.setProperty('--progress',range>0?Math.min(1,Math.max(0,scrollY/range)):0);
   const last = window.innerHeight+window.scrollY >= document.documentElement.scrollHeight - 3;
   const selected = last ? sections.length-1 : Math.max(0,sections.findLastIndex(s=>s.getBoundingClientRect().top<=innerHeight*.34));
   if(active===selected)return;
@@ -33,7 +42,9 @@ function markSection(){
     if(i===selected) a.setAttribute('aria-current','location');
     else a.removeAttribute('aria-current');
   });
+  alignHighlight();
 }
+new ResizeObserver(alignHighlight).observe(menu);
 window.addEventListener('scroll',markSection,{passive:true});
 window.addEventListener('resize',markSection);
 markSection();
